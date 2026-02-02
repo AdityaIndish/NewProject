@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 20px;
+            animation: float 6s infinite;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .cute-animal {
+            position: absolute;
+            font-size: 40px;
+            animation: bounce 2s infinite;
+            z-index: 5;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .animal-left {
+            left: 20px;
+            bottom: 20px;
+            animation: bounce 2s infinite, wiggle 3s infinite;
+        }
+
+        .animal-right {
+            right: 20px;
+            bottom: 20px;
+            animation: bounce 2.5s infinite, wiggle 3.5s infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            25% { transform: rotate(-5deg) translateY(-10px); }
+            50% { transform: rotate(0deg) translateY(-20px); }
+            75% { transform: rotate(5deg) translateY(-10px); }
+        }
+
+        .animal-peek {
+            position: absolute;
+            font-size: 50px;
+            top: -60px;
+            animation: peek 4s infinite;
+        }
+
+        @keyframes peek {
+            0%, 90%, 100% { top: -60px; }
+            45%, 55% { top: -10px; }
+        }
+
+        .animal-dance {
+            display: inline-block;
+            animation: dance 1s infinite;
+        }
+
+        @keyframes dance {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-10deg) scale(1.1); }
+            75% { transform: rotate(10deg) scale(1.1); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #c2185b;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro-text {
+            color: #555;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .puzzle-container {
+            margin: 30px 0;
+        }
+
+        .lock-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            transition: all 0.5s ease;
+        }
+
+        .locked {
+            filter: grayscale(100%);
+        }
+
+        .unlocked {
+            animation: unlock 0.6s ease;
+        }
+
+        @keyframes unlock {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3) rotate(10deg); }
+        }
+
+        .riddle-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff6b6b;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            font-style: italic;
+            color: #444;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: #c2185b;
+        }
+
+        .check-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: bold;
+        }
+
+        .check-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245, 87, 108, 0.3);
+        }
+
+        .check-btn:active {
+            transform: translateY(0);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .message {
+            font-size: 2em;
+            color: #c2185b;
+            margin: 20px 0;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-revealed {
+            font-size: 1.8em;
+            color: #c2185b;
+            margin: 30px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.05); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        .response-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .yes-btn, .no-btn {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+            flex: 1;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(86, 171, 47, 0.4);
+        }
+
+        .no-btn {
+            background: #ddd;
+            color: #666;
+            position: relative;
+        }
+
+        .no-btn:hover {
+            background: #ccc;
+        }
+
+        .final-message {
+            font-size: 1.5em;
+            color: #c2185b;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .hint {
+            color: #888;
+            font-size: 0.9em;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .error {
+            color: #ff6b6b;
+            margin-top: 10px;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ffd700;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle 1s forwards;
+        }
+
+        @keyframes sparkle {
+            0% {
+                opacity: 1;
+                transform: scale(0);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(2) translateY(-50px);
+            }
+        }
+
+        /* Responsive Design for All Screen Sizes */
+        @media screen and (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+                max-width: 95%;
+                margin: 10px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .intro-text {
+                font-size: 1em;
+            }
+
+            .lock-icon {
+                font-size: 60px;
+            }
+
+            .riddle-box {
+                padding: 15px;
+                font-size: 0.95em;
+            }
+
+            .answer-input {
+                font-size: 1em;
+                padding: 12px;
+            }
+
+            .check-btn {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+
+            .question-revealed {
+                font-size: 1.3em;
+            }
+
+            .response-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .yes-btn, .no-btn {
+                width: 100%;
+                padding: 15px;
+                font-size: 1.1em;
+            }
+
+            .final-message {
+                font-size: 1.2em;
+            }
+
+            .cute-animal {
+                font-size: 30px;
+            }
+
+            .animal-peek {
+                font-size: 35px;
+            }
+
+            #welcome-screen h1 {
+                font-size: 2em !important;
+            }
+
+            #welcome-screen button {
+                padding: 15px 35px !important;
+                font-size: 1.2em !important;
+            }
+
+            #musicToggle {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+                top: 10px;
+                right: 10px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .lock-icon {
+                font-size: 50px;
+            }
+
+            .riddle-box {
+                padding: 12px;
+                font-size: 0.9em;
+            }
+
+            .question-revealed {
+                font-size: 1.1em;
+            }
+
+            .cute-animal {
+                font-size: 25px;
+            }
+
+            .animal-peek {
+                font-size: 30px;
+                top: -50px;
+            }
+
+            #welcome-screen h1 {
+                font-size: 1.5em !important;
+                padding: 0 20px;
+            }
+
+            #welcome-screen > div > div:first-child {
+                font-size: 60px !important;
+            }
+        }
+
+        @media screen and (min-width: 1200px) {
+            .container {
+                max-width: 600px;
+                padding: 60px 50px;
+            }
+
+            h1 {
+                font-size: 3em;
+            }
+
+            .intro-text {
+                font-size: 1.2em;
+            }
+
+            .lock-icon {
+                font-size: 100px;
+            }
+
+            .riddle-box {
+                font-size: 1.2em;
+                padding: 25px;
+            }
+
+            .question-revealed {
+                font-size: 2em;
+            }
+        }
+
+        /* Landscape orientation adjustments */
+        @media screen and (max-height: 600px) and (orientation: landscape) {
+            .container {
+                padding: 20px;
+                margin: 20px auto;
+            }
+
+            .lock-icon {
+                font-size: 50px;
+                margin-bottom: 10px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+                margin-bottom: 10px;
+            }
+
+            .intro-text, .riddle-box {
+                font-size: 0.9em;
+            }
+
+            .animal-peek {
+                display: none;
+            }
+
+            #welcome-screen h1 {
+                font-size: 1.8em !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="BackgroundMusic.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <!-- Music control button (optional) -->
+    <button id="musicToggle" style="position: fixed; top: 20px; right: 20px; z-index: 1000; background: rgba(255, 255, 255, 0.9); border: 2px solid #c2185b; border-radius: 50%; width: 50px; height: 50px; font-size: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.2s; display: none;" onclick="toggleMusic()">
+        🔊
+    </button>
+    
+    <!-- Welcome/Start Screen -->
+    <div id="welcome-screen" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; justify-content: center; align-items: center; z-index: 2000;">
+        <div style="text-align: center; color: white;">
+            <div style="font-size: 80px; margin-bottom: 20px; animation: heartbeat 1.5s infinite;">
+                💝
+            </div>
+            <h1 style="font-size: 3em; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                Something Special Awaits...
+            </h1>
+            <div style="font-size: 40px; margin: 30px 0;">
+                <span class="animal-dance" style="animation-delay: 0s;">🐰</span>
+                <span class="animal-dance" style="animation-delay: 0.2s;">🐱</span>
+                <span class="animal-dance" style="animation-delay: 0.4s;">🐻</span>
+                <span class="animal-dance" style="animation-delay: 0.6s;">🐼</span>
+                <span class="animal-dance" style="animation-delay: 0.8s;">🦊</span>
+            </div>
+            <button onclick="startExperience()" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; padding: 20px 50px; font-size: 1.5em; border-radius: 30px; cursor: pointer; font-weight: bold; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: transform 0.2s, box-shadow 0.2s; margin-top: 20px;">
+                Click to Start 💕
+            </button>
+        </div>
+    </div>
+    
+    <div class="cute-animal animal-left">🐰</div>
+    <div class="cute-animal animal-right">🐻</div>
+    
+    <div class="container">
+        <div class="animal-peek" style="left: 20%;">🐰</div>
+        <div class="animal-peek" style="right: 20%; animation-delay: 1s;">🐱</div>
+        
+        <div id="puzzle-stage">
+            <h1>🌹 A Special Question Awaits For You My Cherry!🌹</h1>
+            <p class="intro-text">
+                Before I ask you something important, you'll need to unlock my heart... 
+                Solve this riddle, and you'll discover what I've been wanting to ask you! ✨
+            </p>
+            
+            <div class="puzzle-container">
+                <div class="lock-icon locked" id="lockIcon">🔒</div>
+                
+                <div class="riddle-box">
+                    I don’t need a key,<br>
+                    yet I unlock your day.<br>
+                    I don’t make a sound,<br>
+                    but I say everything.<br>
+                    <strong>What am I?</strong>
+                </div>
+                
+                <input 
+                    type="text" 
+                    class="answer-input" 
+                    id="answerInput" 
+                    placeholder="Type your answer here..."
+                    autocomplete="off"
+                >
+                <p class="hint">Hint: Something that I really like about you. ☀️</p>
+                <p id="errorMsg" class="error hidden"></p>
+
+                
+                <button class="check-btn" onclick="checkAnswer()">Unlock My Heart 💝</button>
+            </div>
+        </div>
+
+        <div id="question-stage" class="hidden">
+            <div class="message">🎉 You unlocked it! 🎉</div>
+            <div class="lock-icon unlocked">🔓💖</div>
+            
+            <p class="question-revealed">
+                Will you be my Valentine? 🐻💕
+            </p>
+            
+            <div style="margin: 20px 0; font-size: 30px;">
+                <span class="animal-dance" style="animation-delay: 0s;">🐰</span>
+                <span class="animal-dance" style="animation-delay: 0.2s;">🐱</span>
+                <span class="animal-dance" style="animation-delay: 0.4s;">🐻</span>
+                <span class="animal-dance" style="animation-delay: 0.6s;">🐼</span>
+                <span class="animal-dance" style="animation-delay: 0.8s;">🦊</span>
+            </div>
+            
+            <div class="response-buttons">
+                <button class="yes-btn" onclick="sayYes()">Yes! 💕</button>
+                <button class="no-btn" id="noBtn" onclick="tryToSayNo(event)">No</button>
+            </div>
+        </div>
+
+        <div id="final-stage" class="hidden">
+            <h1>💖 Yay! 💖</h1>
+            <div style="font-size: 60px; margin: 20px 0;">
+                <span class="animal-dance" style="animation-delay: 0s;">🐰</span>
+                <span class="animal-dance" style="animation-delay: 0.1s;">🐱</span>
+                <span class="animal-dance" style="animation-delay: 0.2s;">🐻</span>
+                <span class="animal-dance" style="animation-delay: 0.3s;">🐼</span>
+                <span class="animal-dance" style="animation-delay: 0.4s;">🦊</span>
+            </div>
+            <p class="final-message">
+                You've made me the happiest person! 🥰<br><br>
+                I can't wait to spend this Valentine's Day with you!<br>
+                🌹✨💝✨🌹
+            </p>
+            <div style="margin-top: 30px; font-size: 35px;">
+                🐶💕🐹💕🐨💕🦁💕🐯
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Start Experience function
+        function startExperience() {
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const bgMusic = document.getElementById('bgMusic');
+            const musicToggle = document.getElementById('musicToggle');
+            
+            // Play music
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                musicToggle.innerHTML = '🔊';
+                musicToggle.style.display = 'block';
+            }).catch(error => {
+                console.log('Music play failed:', error);
+            });
+            
+            // Hide welcome screen with fade out
+            welcomeScreen.style.transition = 'opacity 0.5s ease';
+            welcomeScreen.style.opacity = '0';
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+            }, 500);
+        }
+
+        // Music control
+        let isPlaying = false;
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+
+        function toggleMusic() {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicToggle.innerHTML = '🔇';
+                isPlaying = false;
+            } else {
+                bgMusic.play();
+                musicToggle.innerHTML = '🔊';
+                isPlaying = true;
+            }
+            musicToggle.style.transform = 'scale(1.1)';
+            setTimeout(() => musicToggle.style.transform = 'scale(1)', 200);
+        }
+
+        // Create floating hearts and animals background
+        const floatingEmojis = ['💖', '💕', '💗', '💓', '🐰', '🐱', '🐻', '🐼', '🦊'];
+        
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-float';
+            heart.innerHTML = floatingEmojis[Math.floor(Math.random() * floatingEmojis.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 7000);
+        }
+
+        setInterval(createFloatingHeart, 500);
+
+        const answers = ['Smile', 'My Smile', 'smile'];
+        
+        function checkAnswer() {
+            const input = document.getElementById('answerInput').value.toLowerCase().trim();
+            const errorMsg = document.getElementById('errorMsg');
+            const lockIcon = document.getElementById('lockIcon');
+            
+            if (answers.includes(input)) {
+                lockIcon.classList.remove('locked');
+                lockIcon.classList.add('unlocked');
+                
+                setTimeout(() => {
+                    document.getElementById('puzzle-stage').classList.add('hidden');
+                    document.getElementById('question-stage').classList.remove('hidden');
+                    createSparkles();
+                }, 600);
+            } else {
+                errorMsg.textContent = input ? "Not quite... Try again! 💭" : "Please enter an answer first!";
+                errorMsg.classList.remove('hidden');
+                setTimeout(() => errorMsg.classList.add('hidden'), 2000);
+            }
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('answerInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkAnswer();
+        });
+
+        let noBtnClicks = 0;
+        
+        function tryToSayNo(event) {
+            noBtnClicks++;
+            const noBtn = document.getElementById('noBtn');
+            
+            if (noBtnClicks === 1) {
+                noBtn.textContent = "Are you sure?";
+            } else if (noBtnClicks === 2) {
+                noBtn.textContent = "Really? 🥺";
+            } else if (noBtnClicks === 3) {
+                // Make the button run away
+                const x = Math.random() * 200 - 100;
+                const y = Math.random() * 200 - 100;
+                noBtn.style.transform = `translate(${x}px, ${y}px)`;
+                noBtn.textContent = "Come on... 💔";
+            } else {
+                // Button disappears, only Yes remains
+                noBtn.style.display = 'none';
+            }
+        }
+
+        function sayYes() {
+            document.getElementById('question-stage').classList.add('hidden');
+            document.getElementById('final-stage').classList.remove('hidden');
+            
+            // Create celebration
+            for (let i = 0; i < 30; i++) {
+                setTimeout(createSparkles, i * 100);
+            }
+        }
+
+        function createSparkles() {
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    document.querySelector('.container').appendChild(sparkle);
+                    setTimeout(() => sparkle.remove(), 1000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
